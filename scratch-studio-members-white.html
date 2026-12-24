@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>スタジオメンバー紹介 | Scratch</title>
+<style>
+:root{
+  --bg:#f6f8fb;--surface:#fff;--surface-soft:#f8fafc;--text:#182230;--muted:#667085;
+  --line:#e7ebf0;--blue:#2563eb;--blue-soft:#eff6ff;--green:#0f9f6e;
+  --shadow:0 12px 34px rgba(20,35,60,.07);--radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+.topbar{height:68px;background:rgba(255,255,255,.9);border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
+.topbar-inner{width:min(1160px,calc(100% - 40px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:-.03em}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:#2563eb;color:white;display:grid;place-items:center;font-weight:900;font-size:17px;box-shadow:0 5px 12px #2563eb33}
+.nav{display:flex;gap:22px;color:#667085;font-size:13px;font-weight:700}
+.nav a:hover{color:var(--blue)}
+.header-action{border:1px solid var(--line);background:white;border-radius:11px;padding:8px 13px;font-size:12px;font-weight:800;color:#344054}
+main{width:min(1160px,calc(100% - 40px));margin:34px auto 80px}
+.hero{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:26px;padding:clamp(25px,5vw,52px);box-shadow:var(--shadow)}
+.hero:before{content:"";position:absolute;width:360px;height:360px;border-radius:50%;right:-100px;top:-180px;background:radial-gradient(circle,#dbeafe 0,#eff6ff 48%,transparent 70%);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:760px}
+.eyebrow{font-size:11px;font-weight:900;letter-spacing:.16em;color:var(--blue);text-transform:uppercase}
+h1{font-size:clamp(31px,5.4vw,54px);line-height:1.16;letter-spacing:-.055em;margin:12px 0 14px}
+.hero-desc{max-width:650px;color:var(--muted);font-size:15px;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;background:#f3f6fa;color:#475467;font-size:12px;font-weight:750}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:#16a36a}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0 35px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px 19px}
+.stat-label{font-size:11px;color:var(--muted);font-weight:750}
+.stat-value{font-size:28px;letter-spacing:-.04em;font-weight:900;margin-top:2px}
+.stat-sub{font-size:11px;color:#98a2b3}
+.section{margin-top:36px;scroll-margin-top:90px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.section-kicker{color:var(--blue);font-size:10px;letter-spacing:.15em;font-weight:900;text-transform:uppercase}
+h2{font-size:24px;letter-spacing:-.04em;margin:3px 0 0}
+.section-note{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.search-wrap{position:relative;flex:1;min-width:220px}
+.search-wrap input{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;background:white;padding:0 14px 0 40px;outline:none;color:var(--text)}
+.search-wrap input:focus{border-color:#8bb5ff;box-shadow:0 0 0 3px #2563eb12}
+.search-icon{position:absolute;left:14px;top:11px;color:#98a2b3;font-size:17px}
+.tabs{display:flex;gap:6px;background:#edf1f6;border-radius:12px;padding:4px}
+.tab{border:0;background:transparent;color:#667085;padding:8px 13px;border-radius:9px;font-size:12px;font-weight:800}
+.tab.active{background:#fff;color:#1d2939;box-shadow:0 1px 4px #10182812}
+.member-count{font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap}
+.member-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.member-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0;transition:transform .18s,border-color .18s,box-shadow .18s}
+.member-card:hover{transform:translateY(-3px);border-color:#c9d9f5;box-shadow:0 12px 24px #203b6410}
+.member-top{display:flex;gap:13px;align-items:center;min-width:0}
+.avatar{width:62px;height:62px;flex:0 0 62px;border-radius:18px;object-fit:cover;background:#eef2f7;border:1px solid #edf0f4}
+.member-name{font-weight:850;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.username{font-size:11px;color:#98a2b3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.role{display:inline-flex;margin-top:6px;border-radius:7px;padding:3px 7px;font-size:10px;font-weight:850;background:#eff6ff;color:#2563eb}
+.role.manager{background:#fff7e8;color:#a66a08}
+.bio{font-size:12px;color:#667085;margin:13px 0 0;min-height:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #f0f2f5;margin-top:13px;padding-top:11px}
+.profile-link{font-size:11px;color:var(--blue);font-weight:850}
+.status-line{font-size:10px;color:#98a2b3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.project-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.project-card{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;transition:.18s}
+.project-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.project-thumb{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#edf2f7}
+.project-info{padding:11px 12px}
+.project-title{font-size:12px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.project-author{font-size:10px;color:#98a2b3;margin-top:3px}
+.empty,.loading,.error{background:#fff;border:1px dashed #d7dee8;border-radius:15px;padding:28px;text-align:center;color:var(--muted);font-size:13px;grid-column:1/-1}
+.error{border-color:#fecaca;color:#b42318;background:#fffafa}
+.primary-btn{border:0;background:var(--blue);color:white;border-radius:11px;padding:10px 15px;font-size:12px;font-weight:850;box-shadow:0 5px 12px #2563eb22}
+.primary-btn:hover{background:#1d4ed8}
+.secondary-btn{border:1px solid var(--line);background:white;color:#344054;border-radius:11px;padding:9px 13px;font-size:12px;font-weight:800}
+.footer{margin-top:52px;padding:24px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#98a2b3;font-size:11px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#182230;color:#fff;padding:10px 15px;border-radius:11px;font-size:12px;box-shadow:var(--shadow);z-index:50;display:none}
+.skeleton{height:150px;border-radius:17px;background:linear-gradient(90deg,#f0f2f5,#fafbfc,#f0f2f5);background-size:200% 100%;animation:shimmer 1.3s infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+@media(max-width:900px){.member-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.topbar-inner,main{width:calc(100% - 26px)}.nav{display:none}main{margin-top:17px}.hero{border-radius:19px}.stats{gap:8px}.stat{padding:13px}.stat-value{font-size:23px}.member-grid{grid-template-columns:1fr}.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-head{align-items:start;flex-direction:column;gap:4px}.toolbar{align-items:stretch}.tabs{width:100%}.tab{flex:1}.member-count{margin-left:auto}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#">
+      <span class="brand-mark">S</span>
+      <span>STUDIO <span style="color:#2563eb">MEMBERS</span></span>
+    </a>
+    <nav class="nav">
+      <a href="#about">スタジオについて</a>
+      <a href="#members">メンバー</a>
+      <a href="#projects">作品</a>
+    </nav>
+    <button class="header-action" id="reloadTop">↻ データ更新</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="about">
+    <div class="hero-content">
+      <div class="eyebrow">SCRATCH STUDIO · MEMBER DIRECTORY</div>
+      <h1 id="studioTitle">スタジオメンバー紹介</h1>
+      <p class="hero-desc" id="studioDescription">Scratchスタジオで活動するメンバーを紹介します。マネージャーやキュレーターのプロフィール、スタジオの作品をチェックできます。</p>
+      <div class="hero-meta">
+        <span class="pill"><span class="dot"></span> Scratch Studio</span>
+        <span class="pill" id="studioIdLabel">Studio ID: 52118039</span>
+        <span class="pill" id="updatedAt">データ確認中</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="スタジオ統計">
+    <div class="stat"><div class="stat-label">メンバー合計</div><div class="stat-value" id="totalMembers">—</div><div class="stat-sub">マネージャー + キュレーター</div></div>
+    <div class="stat"><div class="stat-label">マネージャー</div><div class="stat-value" id="managerCount">—</div><div class="stat-sub">スタジオ管理メンバー</div></div>
+    <div class="stat"><div class="stat-label">キュレーター</div><div class="stat-value" id="curatorCount">—</div><div class="stat-sub">スタジオ参加メンバー</div></div>
+  </section>
+
+  <section class="section" id="members">
+    <div class="section-head">
+      <div><div class="section-kicker">THE PEOPLE</div><h2>メンバー紹介</h2></div>
+      <div class="section-note">Scratch APIからプロフィールを取得しています</div>
+    </div>
+    <div class="toolbar">
+      <div class="search-wrap"><span class="search-icon">⌕</span><input id="search" type="search" placeholder="ユーザー名・表示名で検索…"></div>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-role="all">すべて</button>
+        <button class="tab" data-role="manager">マネージャー</button>
+        <button class="tab" data-role="curator">キュレーター</button>
+      </div>
+      <span class="member-count" id="visibleCount">— 人</span>
+    </div>
+    <div class="member-grid" id="memberGrid">
+      <div class="loading">メンバー情報を読み込んでいます…</div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="section-head">
+      <div><div class="section-kicker">STUDIO PROJECTS</div><h2>スタジオの作品</h2></div>
+      <div class="section-note">スタジオに追加された作品</div>
+    </div>
+    <div class="project-grid" id="projectGrid">
+      <div class="loading">作品情報を読み込んでいます…</div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© Scratch Studio Members · Fan-made directory</span>
+    <span>データ提供：Scratch API / <a href="https://scratch.mit.edu/" target="_blank" rel="noopener">Scratch</a></span>
+  </footer>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   設定
+   Vercelに今回のプロキシ一式をデプロイしてから利用してください。
+   ========================================================= */
+const CONFIG = {
+  API_BASE: "https://scratch-api-proxy.vercel.app/api",
+  STUDIO_ID: "52118039",
+  PAGE_SIZE: 40,
+  PROFILE_CONCURRENCY: 5
+};
+
+const state = {
+  managers: [],
+  curators: [],
+  members: [],
+  projects: [],
+  role: "all",
+  search: "",
+  loading: false
+};
+
+const $ = id => document.getElementById(id);
+const api = path => `${CONFIG.API_BASE}${path}`;
+const fallbackAvatar = "https://scratch.mit.edu/images/avatars/default.png";
+
+function safeText(value, fallback = "") {
+  return value == null ? fallback : String(value);
+}
+function escapeHTML(value) {
+  return safeText(value).replace(/[&<>"']/g, c => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+function showToast(message) {
+  const el = $("toast");
+  el.textContent = message;
+  el.style.display = "block";
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => el.style.display = "none", 2600);
+}
+async function fetchJSON(url) {
+  const response = await fetch(url, {
+    method: "GET",
+    mode: "cors",
+    credentials: "omit",
+    headers: { "Accept": "application/json" }
+  });
+  const body = await response.text();
+  let data;
+  try { data = body ? JSON.parse(body) : null; }
+  catch { throw new Error(`JSONではない応答です (HTTP ${response.status})`); }
+  if (!response.ok) {
+    throw new Error(data?.error || data?.message || `HTTP ${response.status}`);
+  }
+  return data;
+}
+function normalizeUsername(item) {
+  if (typeof item === "string") return item;
+  return item?.username || item?.user?.username || item?.user?.name || item?.name || "";
+}
+function uniqueUsers(list) {
+  const map = new Map();
+  for (const item of list) {
+    const username = normalizeUsername(item);
+    if (!username) continue;
+    const key = username.toLowerCase();
+    if (!map.has(key)) map.set(key, { username, raw: item });
+  }
+  return [...map.values()];
+}
+async function mapLimit(items, limit, worker) {
+  const result = new Array(items.length);
+  let cursor = 0;
+  const workers = Array.from({length: Math.min(limit, items.length)}, async () => {
+    while (true) {
+      const index = cursor++;
+      if (index >= items.length) break;
+      try { result[index] = await worker(items[index], index); }
+      catch (error) { result[index] = { error: error.message }; }
+    }
+  });
+  await Promise.all(workers);
+  return result;
+}
+function extractProfile(raw, username) {
+  const profile = raw?.user || raw || {};
+  const images = profile.profile?.images || profile.images || {};
+  return {
+    username,
+    displayName: profile.profile?.displayName || profile.displayName || username,
+    avatar: images["90x90"] || images["60x60"] || images["50x50"] || profile.avatar || fallbackAvatar,
+    bio: profile.profile?.bio || profile.bio || "",
+    status: profile.profile?.status || profile.status || "",
+    country: profile.profile?.country || profile.country || ""
+  };
+}
+function makeMember(profile, role) {
+  return {...profile, role};
+}
+function renderMembers() {
+  const q = state.search.trim().toLowerCase();
+  const filtered = state.members.filter(member => {
+    const roleOK = state.role === "all" || member.role === state.role;
+    const text = `${member.username} ${member.displayName} ${member.bio}`.toLowerCase();
+    return roleOK && (!q || text.includes(q));
+  });
+  $("visibleCount").textContent = `${filtered.length} 人`;
+  if (!filtered.length) {
+    $("memberGrid").innerHTML = `<div class="empty">該当するメンバーが見つかりませんでした。</div>`;
+    return;
+  }
+  $("memberGrid").innerHTML = filtered.map(member => {
+    const roleLabel = member.role === "manager" ? "MANAGER" : "CURATOR";
+    const bio = member.bio || "プロフィール紹介はまだ登録されていません。";
+    return `
+      <article class="member-card">
+        <div class="member-top">
+          <img class="avatar" src="${escapeHTML(member.avatar)}" alt="" loading="lazy"
+               onerror="this.onerror=null;this.src='${fallbackAvatar}'">
+          <div style="min-width:0">
+            <div class="member-name" title="${escapeHTML(member.displayName)}">${escapeHTML(member.displayName)}</div>
+            <div class="username">@${escapeHTML(member.username)}</div>
+            <span class="role ${member.role === "manager" ? "manager" : ""}">${roleLabel}</span>
+          </div>
+        </div>
+        <p class="bio">${escapeHTML(bio)}</p>
+        <div class="card-foot">
+          <span class="status-line">${escapeHTML(member.status || "Scratchメンバー")}</span>
+          <a class="profile-link" href="https://scratch.mit.edu/users/${encodeURIComponent(member.username)}/" target="_blank" rel="noopener">プロフィール ↗</a>
+        </div>
+      </article>`;
+  }).join("");
+}
+function renderProjects() {
+  if (!state.projects.length) {
+    $("projectGrid").innerHTML = `<div class="empty">現在、表示できる作品がありません。</div>`;
+    return;
+  }
+  $("projectGrid").innerHTML = state.projects.map(project => {
+    const id = project.id || project.project_id;
+    const title = project.title || `Project ${id || ""}`;
+    const author = project.author?.username || project.username || "Scratch user";
+    const image = project.image || (id ? `https://uploads.scratch.mit.edu/projects/thumbnails/${id}.png` : fallbackAvatar);
+    return `<a class="project-card" href="https://scratch.mit.edu/projects/${encodeURIComponent(id)}/" target="_blank" rel="noopener">
+      <img class="project-thumb" src="${escapeHTML(image)}" alt="" loading="lazy" onerror="this.style.opacity='.2'">
+      <div class="project-info"><div class="project-title">${escapeHTML(title)}</div><div class="project-author">by ${escapeHTML(author)}</div></div>
+    </a>`;
+  }).join("");
+}
+function setLoading() {
+  $("memberGrid").innerHTML = `<div class="loading">メンバー情報を読み込んでいます…</div>`;
+  $("projectGrid").innerHTML = `<div class="loading">作品情報を読み込んでいます…</div>`;
+}
+async function loadStudio() {
+  try {
+    const studio = await fetchJSON(api(`/studios/${CONFIG.STUDIO_ID}`));
+    if (studio?.title) $("studioTitle").textContent = studio.title;
+    if (studio?.description) $("studioDescription").textContent = studio.description;
+  } catch (error) {
+    console.warn("Studio detail:", error);
+  }
+}
+async function loadMembers() {
+  const [managerData, curatorData] = await Promise.all([
+    fetchJSON(api(`/studios/${CONFIG.STUDIO_ID}/managers`)),
+    fetchJSON(api(`/studios/${CONFIG.STUDIO_ID}/curators`))
+  ]);
+  const managerUsers = uniqueUsers(Array.isArray(managerData) ? managerData : managerData?.users || []);
+  const curatorUsers = uniqueUsers(Array.isArray(curatorData) ? curatorData : curatorData?.users || []);
+  state.managers = managerUsers;
+  state.curators = curatorUsers;
+
+  $("managerCount").textContent = managerUsers.length;
+  $("curatorCount").textContent = curatorUsers.length;
+  const merged = [
+    ...managerUsers.map(x => ({...x, role:"manager"})),
+    ...curatorUsers.map(x => ({...x, role:"curator"}))
+  ];
+  const unique = new Map();
+  merged.forEach(item => {
+    const key = item.username.toLowerCase();
+    if (!unique.has(key) || item.role === "manager") unique.set(key, item);
+  });
+
+  const entries = [...unique.values()];
+  const profiles = await mapLimit(entries, CONFIG.PROFILE_CONCURRENCY, async item => {
+    try {
+      const data = await fetchJSON(api(`/users/${encodeURIComponent(item.username)}`));
+      return makeMember(extractProfile(data, item.username), item.role);
+    } catch {
+      return makeMember(extractProfile(item.raw, item.username), item.role);
+    }
+  });
+  state.members = profiles.filter(x => x && !x.error);
+  $("totalMembers").textContent = state.members.length;
+  renderMembers();
+}
+async function loadProjects() {
+  try {
+    const data = await fetchJSON(api(`/studios/${CONFIG.STUDIO_ID}/projects`));
+    state.projects = Array.isArray(data) ? data : data?.projects || [];
+    renderProjects();
+  } catch (error) {
+    $("projectGrid").innerHTML = `<div class="empty">作品を取得できませんでした。<br>${escapeHTML(error.message)}</div>`;
+  }
+}
+async function loadAll() {
+  if (state.loading) return;
+  state.loading = true;
+  setLoading();
+  $("updatedAt").textContent = "更新中…";
+  try {
+    await Promise.all([loadStudio(), loadMembers(), loadProjects()]);
+    $("updatedAt").textContent = `更新 ${new Date().toLocaleString("ja-JP")}`;
+    showToast("スタジオ情報を更新しました");
+  } catch (error) {
+    $("memberGrid").innerHTML = `<div class="error">
+      <b>メンバー情報を取得できませんでした</b><br>
+      ${escapeHTML(error.message)}<br><br>
+      VercelのAPIプロキシがデプロイ済みか、API_BASEのURLが正しいか確認してください。
+    </div>`;
+    $("updatedAt").textContent = "取得エラー";
+  } finally {
+    state.loading = false;
+  }
+}
+
+$("search").addEventListener("input", event => {
+  state.search = event.target.value;
+  renderMembers();
+});
+document.querySelectorAll(".tab").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+    button.classList.add("active");
+    state.role = button.dataset.role;
+    renderMembers();
+  });
+});
+$("reloadTop").addEventListener("click", loadAll);
+loadAll();
+</script>
+</body>
+</html>
